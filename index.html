@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Year — 2026 Wrap Up</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Anton&family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <!-- Discreet Top-Right Scrapbook Controls (Audio + Customize) -->
+    <div class="corner-tools">
+        <button id="musicToggleBtn" class="tool-icon-btn" type="button" title="Toggle ambient music" aria-label="Toggle ambient music">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+        </button>
+        <button id="openEditorBtn" class="tool-icon-btn" type="button" title="Customize photos, text, and song" aria-label="Customize scrapbook">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+        </button>
+    </div>
+
+    <div class="notebook-pages">
+        <!-- Scalloped / Torn-Paper Pastel Borders on BOTH Left & Right Edges -->
+        <div class="edge-trim-left" aria-hidden="true"></div>
+        <div class="edge-trim-right" aria-hidden="true"></div>
+
+        <!-- ======================================================================
+             SECTION 1: HERO / OPENING SCREEN
+             ====================================================================== -->
+        <header id="hero" class="hero-section">
+            <!-- Top-Left Watercolor Floral, Gold Stars & Hearts Corner Garland -->
+            <img
+                class="hero-floral-left"
+                src="assets/stickers/floral-corner.png"
+                alt=""
+                aria-hidden="true"
+            />
+
+            <!-- Top-Right Watercolor Pastel Bunting with Twinkling Fairy Lights -->
+            <img
+                class="hero-bunting-right"
+                src="assets/stickers/watercolor-bunting.png"
+                alt=""
+                aria-hidden="true"
+            />
+
+            <div class="hero-stage">
+                <div class="hero-title-wrap">
+                    <span id="heroLine1Display" class="hero-title-line">HAPPY</span>
+                    <span id="heroLine2Display" class="hero-title-line">NEW YEAR</span>
+
+                    <div id="heroPolaroidTrigger" class="hero-polaroid-anchor" role="button" tabindex="0" aria-label="View hero Polaroid photo">
+                        <div class="washi-tape" aria-hidden="true"></div>
+                        <div class="polaroid-frame">
+                            <img
+                                id="heroPhotoImg"
+                                class="polaroid-photo"
+                                src="assets/photos/hero-polaroid.jpg"
+                                alt="Tilted Polaroid couple photo"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rounded White Search-Bar Pill Below NEW YEAR -->
+                <form id="heroSearchForm" class="hero-search-pill" role="search">
+                    <svg class="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input
+                        id="heroSearchInput"
+                        class="hero-search-input"
+                        type="text"
+                        placeholder="Search our 2026 memories..."
+                        aria-label="Search 2026 memories by month or keyword"
+                    />
+                    <button class="hero-search-go" type="submit" aria-label="Jump to memory">↓</button>
+                </form>
+            </div>
+
+            <!-- Bottom-Left Cute Hamster Sticker + Watercolor Pink Heart -->
+            <div class="hero-hamster-cluster" aria-hidden="true">
+                <img
+                    class="hero-hamster-img"
+                    src="assets/stickers/hamster.png"
+                    alt=""
+                />
+                <img
+                    class="hero-heart-sticker"
+                    src="assets/stickers/pink-heart-daisy.png"
+                    alt=""
+                />
+            </div>
+
+            <!-- Bottom-Right Kawaii Peeking Cat Sticker with Tiny Hearts & Stars -->
+            <img
+                class="hero-cat-sticker"
+                src="assets/stickers/peeking-kitten.png"
+                alt=""
+                aria-hidden="true"
+            />
+        </header>
+
+        <!-- ======================================================================
+             SECTION 2: "Play the song" MUSIC PLAYER SECTION
+             ====================================================================== -->
+        <section id="music-section" class="music-section" aria-label="Play the song">
+            <div class="music-grid">
+                <!-- Left: Spinning Black Vinyl + 2 Tilted Polaroids + Knitted-Hat Kittens -->
+                <div class="vinyl-collage-stage">
+                    <img
+                        id="vinylRecordImg"
+                        class="vinyl-record-img"
+                        src="assets/stickers/vinyl-record.png"
+                        alt=""
+                        aria-hidden="true"
+                    />
+
+                    <div id="musicPolaroid1" class="music-polaroid-back" role="button" tabindex="0" aria-label="View first song Polaroid">
+                        <img
+                            id="musicPhotoImg1"
+                            class="music-polaroid-img"
+                            src="assets/photos/winter-lights.jpg"
+                            alt="Couple memory Polaroid 1"
+                        />
+                    </div>
+
+                    <div id="musicPolaroid2" class="music-polaroid-front" role="button" tabindex="0" aria-label="View second song Polaroid">
+                        <img
+                            id="musicPhotoImg2"
+                            class="music-polaroid-img"
+                            src="assets/photos/rainy-umbrella.jpg"
+                            alt="Couple memory Polaroid 2"
+                        />
+                    </div>
+
+                    <img
+                        class="music-kittens-sticker"
+                        src="assets/stickers/frog-kittens.png"
+                        alt=""
+                        aria-hidden="true"
+                    />
+                </div>
+
+                <!-- Right: Cursive "Play the song" Heading + Clean Embedded YouTube Card -->
+                <div class="music-player-col">
+                    <div class="play-song-header">
+                        <img
+                            class="play-ribbon-accent"
+                            src="assets/stickers/lavender-ribbons.png"
+                            alt=""
+                            aria-hidden="true"
+                        />
+                        <h2 id="playSongHeadingDisplay" class="play-song-title">Play the song</h2>
+                        <img
+                            class="play-heart-accent"
+                            src="assets/stickers/pink-heart-daisy.png"
+                            alt=""
+                            aria-hidden="true"
+                        />
+                    </div>
+
+                    <div class="yt-player-card">
+                        <div id="ytPosterCover" class="yt-poster-cover" role="button" tabindex="0" aria-label="Play Saiyaara Full Song">
+                            <img
+                                class="yt-poster-bg"
+                                src="assets/photos/summer-beach.jpg"
+                                alt="Song thumbnail"
+                            />
+                            <div class="yt-top-bar">
+                                <span id="ytTitleDisplay" class="yt-title-text">Saiyaara Full Song | Ahaan Panday, Aneet Padda | Tanishk...</span>
+                                <button id="ytFallbackAudioBtn" class="yt-fallback-audio-btn" type="button" title="Play soft built-in melody or uploaded MP3" aria-label="Play soft melody or uploaded MP3">♪</button>
+                            </div>
+
+                            <div class="yt-center-play">
+                                <button id="ytRedPlayBtn" class="yt-red-btn" type="button" aria-label="Play song video">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="8,5 19,12 8,19"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="yt-poster-bottom">
+                                <div class="yt-poster-overlay-text">
+                                    <span id="ytPosterLabelDisplay" class="yt-song-badge-main">SAIYAARA FULL SONG</span>
+                                    <span class="yt-views-pill">195 MILLION+ VIEWS</span>
+                                </div>
+                                <div class="yt-scrub-bar" aria-hidden="true">
+                                    <div class="yt-scrub-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="ytIframeWrap" class="yt-iframe-wrap">
+                            <iframe
+                                id="ytEmbedFrame"
+                                class="yt-iframe"
+                                src="about:blank"
+                                title="Song video player"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECTION 3: "2026 WRAP UP" MONTHLY TIMELINE (January – December)
+             ====================================================================== -->
+        <main id="wrap-up" class="timeline-section">
+            <div class="section-heading-wrap">
+                <div class="section-heading-inner">
+                    <h2 id="wrapUpHeadingDisplay" class="wrap-up-title">2026 WRAP UP</h2>
+                    <img
+                        class="heading-pin-sticker"
+                        src="assets/stickers/pink-heart-daisy.png"
+                        alt=""
+                        aria-hidden="true"
+                    />
+                </div>
+            </div>
+
+            <div id="monthsContainer" class="months-stack"></div>
+        </main>
+    </div>
+
+    <!-- ======================================================================
+         SECTION 4: CLOSING COLLAGE (Icy Light-Blue Watercolour + 5-Photo Cluster)
+         ====================================================================== -->
+    <section id="closing" class="closing-section" aria-label="Closing collage">
+        <!-- Organic Dual-Layer Torn-Paper Transition -->
+        <svg class="torn-paper-divider" viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0,0 L1440,0 L1440,22 L1390,34 L1335,19 L1275,36 L1210,21 L1145,38 L1075,20 L1005,35 L935,18 L865,37 L795,22 L725,35 L655,17 L585,34 L515,20 L445,37 L375,23 L305,34 L235,18 L165,33 L95,19 L30,32 L0,25 Z" fill="#f3ede0" />
+            <path d="M0,0 L1440,0 L1440,17 L1385,29 L1330,15 L1270,31 L1205,17 L1140,33 L1070,16 L1000,30 L930,14 L860,32 L790,18 L720,30 L650,13 L580,29 L510,16 L440,32 L370,19 L300,29 L230,14 L160,28 L90,15 L28,27 L0,21 Z" fill="#fbf7ef" />
+        </svg>
+
+        <!-- Watercolor Pastel Bunting with Fairy Lights on Top-Right -->
+        <img
+            class="closing-bunting-right"
+            src="assets/stickers/watercolor-bunting.png"
+            alt=""
+            aria-hidden="true"
+        />
+
+        <!-- Watercolor Lavender Floral Corner on Bottom-Left -->
+        <img
+            class="closing-floral-bottom-left"
+            src="assets/stickers/floral-corner.png"
+            alt=""
+            aria-hidden="true"
+        />
+
+        <!-- Watercolor Lavender Ribbon Swirls on Bottom-Right -->
+        <img
+            class="closing-swirls-bottom-right"
+            src="assets/stickers/lavender-ribbons.png"
+            alt=""
+            aria-hidden="true"
+        />
+
+        <!-- 5-Photo Loose Heart / Arc Cluster Framing Centered Script Quote -->
+        <div id="heartClusterStage" class="heart-cluster-stage"></div>
+    </section>
+
+    <!-- ======================================================================
+         PHOTO LIGHTBOX MODAL
+         ========================================================================== -->
+    <div id="lightboxOverlay" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="Photo preview">
+        <div class="lightbox-card">
+            <button id="lightboxCloseBtn" class="lightbox-close-btn" type="button" aria-label="Close preview">&times;</button>
+            <img id="lightboxImg" class="lightbox-img" src="" alt="Memory preview" />
+            <div id="lightboxCaption" class="lightbox-caption"></div>
+            <p id="lightboxSubnote" class="lightbox-subnote"></p>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         SLIDE-OVER PERSONALIZATION DRAWER
+         ========================================================================== -->
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+    <aside id="editorDrawer" class="editor-drawer" aria-label="Customize scrapbook">
+        <div class="drawer-header">
+            <span class="drawer-title">Customize Scrapbook</span>
+            <button id="closeEditorBtn" class="drawer-close" type="button" aria-label="Close customization panel">&times;</button>
+        </div>
+
+        <div class="drawer-body">
+            <div class="editor-group">
+                <span class="editor-group-title">Hero &amp; Headings</span>
+                <label class="field-label">
+                    Hero Line 1
+                    <input id="inputHeroLine1" class="field-input" type="text" />
+                </label>
+                <label class="field-label">
+                    Hero Line 2
+                    <input id="inputHeroLine2" class="field-input" type="text" />
+                </label>
+                <label class="field-label">
+                    Timeline Heading
+                    <input id="inputWrapUpTitle" class="field-input" type="text" />
+                </label>
+                <div class="upload-row">
+                    <label class="btn-soft" for="uploadHeroPhoto">Replace Hero Polaroid</label>
+                    <input id="uploadHeroPhoto" type="file" accept="image/*" style="display: none;" />
+                </div>
+            </div>
+
+            <div class="editor-group">
+                <span class="editor-group-title">Play the Song Section</span>
+                <label class="field-label">
+                    Song Title
+                    <input id="inputSongTitle" class="field-input" type="text" />
+                </label>
+                <label class="field-label">
+                    YouTube Video URL or ID
+                    <input id="inputYoutubeUrl" class="field-input" type="text" placeholder="Paste YouTube link or video ID" />
+                </label>
+                <div class="upload-row">
+                    <label class="btn-soft" for="uploadCustomAudio">Upload Song (MP3 / WAV)</label>
+                    <input id="uploadCustomAudio" type="file" accept="audio/*" style="display: none;" />
+                    <button id="drawerMusicBtn" class="btn-soft" type="button">Play / Pause</button>
+                </div>
+            </div>
+
+            <div class="editor-group">
+                <span class="editor-group-title">Monthly Entries (Jan – Dec)</span>
+                <label class="field-label">
+                    Select Month
+                    <select id="selectMonthIndex" class="field-select"></select>
+                </label>
+                <label class="field-label">
+                    Handwritten Reflection
+                    <textarea id="inputMonthNote" class="field-textarea"></textarea>
+                </label>
+                <div class="upload-row">
+                    <label class="btn-soft" for="uploadMonthPhoto">Replace Month Photo</label>
+                    <input id="uploadMonthPhoto" type="file" accept="image/*" style="display: none;" />
+                </div>
+            </div>
+
+            <div class="editor-group">
+                <span class="editor-group-title">Closing 5-Photo Cluster &amp; Quote</span>
+                <label class="field-label">
+                    Closing Quote
+                    <textarea id="inputClosingQuote" class="field-textarea"></textarea>
+                </label>
+                <label class="field-label">
+                    Replace Cluster Photo Slot (1–5)
+                    <select id="selectClusterIndex" class="field-select"></select>
+                </label>
+                <div class="upload-row">
+                    <label class="btn-soft" for="uploadClusterPhoto">Upload Cluster Photo</label>
+                    <input id="uploadClusterPhoto" type="file" accept="image/*" style="display: none;" />
+                </div>
+            </div>
+
+            <button id="resetScrapbookBtn" class="btn-danger-soft" type="button">
+                Reset to Original 2026 Template
+            </button>
+        </div>
+    </aside>
+
+    <audio id="customAudioEl" loop></audio>
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

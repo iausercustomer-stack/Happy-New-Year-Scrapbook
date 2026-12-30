@@ -1,0 +1,1608 @@
+/* ==========================================================================
+           Design Tokens & Warm Stationery Paper System
+           ========================================================================== */
+        :root
+        {
+            --paper-bg: #fbf7ef;
+            --paper-warm: #f7f1e4;
+            --paper-grid: rgba(164, 152, 142, 0.2);
+            --lavender: #998ac4;
+            --lavender-deep: #7b69ad;
+            --lavender-soft: #c7bce6;
+            --pink-pastel: #f4b6c8;
+            --pink-deep: #df8aa5;
+            --gold-tape: rgba(238, 206, 114, 0.72);
+            --icy-blue-mid: #e8f3fb;
+            --ink-dark: #28222a;
+            --ink-muted: #625866;
+            --white-pure: #ffffff;
+            --shadow-polaroid:
+                0 18px 36px rgba(48, 34, 62, 0.16),
+                0 4px 10px rgba(48, 34, 62, 0.08);
+            --shadow-photo:
+                0 14px 30px rgba(48, 34, 62, 0.13),
+                0 3px 8px rgba(48, 34, 62, 0.06);
+            --grid-size: 24px;
+        }
+
+        *
+        {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body
+        {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-color: var(--paper-bg);
+        }
+
+        body
+        {
+            font-family: 'Patrick Hand', 'Caveat', cursive;
+            color: var(--ink-dark);
+            background-color: var(--paper-bg);
+            min-height: 100vh;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==========================================================================
+           Tactile Notebook Paper Wrapper + Subtle Paper Grain + Torn Side Borders
+           ========================================================================== */
+        .notebook-pages
+        {
+            position: relative;
+            width: 100%;
+            background-color: var(--paper-bg);
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.55), transparent 62%),
+                linear-gradient(to right, var(--paper-grid) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px);
+            background-size: 100% 100%, var(--grid-size) var(--grid-size), var(--grid-size) var(--grid-size);
+            background-position: top center;
+        }
+
+        .notebook-pages::before
+        {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.28;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+            z-index: 1;
+        }
+
+        /* Soft Torn-Paper Scalloped Borders on BOTH Outer Vertical Edges */
+        .edge-trim-left,
+        .edge-trim-right
+        {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 24px;
+            z-index: 25;
+            pointer-events: none;
+            background-repeat: repeat-y;
+            background-size: 24px 38px;
+        }
+
+        .edge-trim-right
+        {
+            right: 0;
+            filter: drop-shadow(-2px 0 4px rgba(175, 118, 140, 0.16));
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='38' viewBox='0 0 24 38'%3E%3Cpath d='M24,0 L12,0 C5,4 6,14 12,19 C5,24 6,34 12,38 L24,38 Z' fill='%23f6c3d3' fill-opacity='0.82'/%3E%3Cpath d='M12,0 C5,4 6,14 12,19 C5,24 6,34 12,38' fill='none' stroke='%23e196ae' stroke-width='1.1' stroke-opacity='0.78'/%3E%3Ccircle cx='15.5' cy='9.5' r='2' fill='%23fbf7ef'/%3E%3Ccircle cx='15.5' cy='28.5' r='2' fill='%23fbf7ef'/%3E%3C/svg%3E");
+        }
+
+        .edge-trim-left
+        {
+            left: 0;
+            filter: drop-shadow(2px 0 4px rgba(130, 114, 170, 0.15));
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='38' viewBox='0 0 24 38'%3E%3Cpath d='M0,0 L12,0 C19,4 18,14 12,19 C19,24 18,34 12,38 L0,38 Z' fill='%23dad0ef' fill-opacity='0.78'/%3E%3Cpath d='M12,0 C19,4 18,14 12,19 C19,24 18,34 12,38' fill='none' stroke='%23b5a4d9' stroke-width='1.1' stroke-opacity='0.78'/%3E%3Ccircle cx='8.5' cy='9.5' r='2' fill='%23fbf7ef'/%3E%3Ccircle cx='8.5' cy='28.5' r='2' fill='%23fbf7ef'/%3E%3C/svg%3E");
+        }
+
+        /* ==========================================================================
+           Discreet Top-Right Audio & Customize Controls (Unobstructed Canvas)
+           ========================================================================== */
+        .corner-tools
+        {
+            position: fixed;
+            top: 14px;
+            right: 32px;
+            z-index: 50;
+            display: flex;
+            gap: 8px;
+            opacity: 0.52;
+            transition: opacity 0.25s ease;
+        }
+
+        .corner-tools:hover,
+        .corner-tools:focus-within
+        {
+            opacity: 1;
+        }
+
+        .tool-icon-btn
+        {
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(153, 138, 196, 0.34);
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--lavender-deep);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(48, 36, 58, 0.1);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .tool-icon-btn:hover
+        {
+            transform: translateY(-1px) scale(1.06);
+            background: var(--white-pure);
+        }
+
+        .tool-icon-btn.is-active
+        {
+            background: var(--lavender);
+            color: var(--white-pure);
+            border-color: var(--lavender);
+        }
+
+        /* ==========================================================================
+           SECTION 1: HERO / OPENING SCREEN
+           ========================================================================== */
+        .hero-section
+        {
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 76px 46px 76px 46px;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        /* Top-Left Watercolor Floral, Stars & Hearts Corner Garland */
+        .hero-floral-left
+        {
+            position: absolute;
+            top: -8px;
+            left: 16px;
+            width: clamp(160px, 22vw, 285px);
+            height: auto;
+            pointer-events: none;
+            z-index: 4;
+            filter: drop-shadow(0 4px 8px rgba(64, 48, 82, 0.08));
+        }
+
+        /* Top-Right Watercolor Pastel Bunting with Glowing Fairy Lights */
+        .hero-bunting-right
+        {
+            position: absolute;
+            top: -26px;
+            right: 12px;
+            width: clamp(200px, 28vw, 370px);
+            height: auto;
+            pointer-events: none;
+            z-index: 4;
+            transform: rotate(7deg);
+            filter: drop-shadow(0 5px 10px rgba(64, 48, 82, 0.1));
+            animation: gentleSway 7s ease-in-out infinite;
+        }
+
+        @keyframes gentleSway
+        {
+            0%, 100%
+            {
+                transform: rotate(7deg) translateY(0px);
+            }
+            50%
+            {
+                transform: rotate(5.6deg) translateY(2px);
+            }
+        }
+
+        .hero-stage
+        {
+            position: relative;
+            width: 100%;
+            max-width: 980px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .hero-title-wrap
+        {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(8px, 1.5vw, 18px);
+            user-select: none;
+            width: 100%;
+        }
+
+        .hero-title-line
+        {
+            font-family: 'Anton', Impact, 'Arial Black', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3.7rem, 12.6vw, 11rem);
+            line-height: 0.91;
+            letter-spacing: 0.04em;
+            color: var(--lavender);
+            text-transform: uppercase;
+            white-space: nowrap;
+            display: block;
+            text-shadow:
+                0 5px 0 rgba(123, 105, 173, 0.11),
+                0 12px 24px rgba(123, 105, 173, 0.08);
+        }
+
+        /* Centered Tilted Polaroid B&W/Sepia Couple Photo with Masking Tape */
+        .hero-polaroid-anchor
+        {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-4.5deg);
+            z-index: 6;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .hero-polaroid-anchor:hover
+        {
+            transform: translate(-50%, -52%) rotate(-2deg) scale(1.035);
+        }
+
+        .washi-tape
+        {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2.5deg);
+            width: 78px;
+            height: 24px;
+            background: var(--gold-tape);
+            z-index: 8;
+            box-shadow: 0 2px 6px rgba(96, 72, 24, 0.15);
+            clip-path: polygon(
+                0% 10%, 4% 0%, 96% 3%, 100% 14%,
+                98% 50%, 100% 86%, 95% 100%, 3% 97%,
+                0% 84%, 2% 48%
+            );
+            pointer-events: none;
+        }
+
+        .washi-tape::after
+        {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                112deg,
+                rgba(255, 255, 255, 0.42) 0%,
+                rgba(255, 255, 255, 0.05) 48%,
+                rgba(205, 160, 62, 0.2) 100%
+            );
+        }
+
+        .polaroid-frame
+        {
+            background: #fefcf7;
+            padding: 10px 10px 32px 10px;
+            border-radius: 2px;
+            box-shadow: var(--shadow-polaroid);
+            width: clamp(148px, 18.8vw, 212px);
+            border: 1px solid rgba(212, 202, 192, 0.65);
+        }
+
+        .polaroid-photo
+        {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(86%) sepia(14%) contrast(1.06);
+            background: #e9e4dc;
+        }
+
+        /* Soft Rounded White Search-Bar Pill Below NEW YEAR */
+        .hero-search-pill
+        {
+            margin-top: clamp(28px, 4vw, 44px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: min(360px, 84vw);
+            height: 46px;
+            padding: 0 14px 0 18px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(153, 138, 196, 0.24);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow:
+                0 10px 28px rgba(102, 84, 142, 0.13),
+                0 2px 6px rgba(102, 84, 142, 0.06);
+            z-index: 7;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .hero-search-pill:focus-within
+        {
+            border-color: var(--lavender);
+            box-shadow: 0 12px 30px rgba(123, 105, 173, 0.2);
+        }
+
+        .hero-search-icon
+        {
+            color: var(--lavender);
+            flex-shrink: 0;
+        }
+
+        .hero-search-input
+        {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.08rem;
+            color: var(--ink-dark);
+        }
+
+        .hero-search-input::placeholder
+        {
+            color: rgba(123, 105, 173, 0.62);
+        }
+
+        .hero-search-go
+        {
+            border: none;
+            background: rgba(153, 138, 196, 0.14);
+            color: var(--lavender-deep);
+            width: 30px;
+            height: 30px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.92rem;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .hero-search-go:hover
+        {
+            background: var(--lavender);
+            color: var(--white-pure);
+            transform: translateY(1px);
+        }
+
+        /* Bottom-Left Hamster Sticker + Watercolor Pink Heart */
+        .hero-hamster-cluster
+        {
+            position: absolute;
+            bottom: 16px;
+            left: clamp(28px, 4vw, 60px);
+            display: flex;
+            align-items: flex-end;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .hero-hamster-img
+        {
+            width: clamp(92px, 11.5vw, 148px);
+            height: auto;
+            filter: drop-shadow(0 8px 14px rgba(48, 36, 56, 0.16));
+            transform: rotate(-3deg);
+        }
+
+        .hero-heart-sticker
+        {
+            width: clamp(46px, 5.6vw, 68px);
+            height: auto;
+            margin-bottom: 24px;
+            margin-left: -14px;
+            transform: rotate(12deg);
+            filter: drop-shadow(0 4px 8px rgba(48, 36, 56, 0.12));
+        }
+
+        /* Bottom-Right Peeking Kawaii Cat Sticker with Pastel Hearts & Stars */
+        .hero-cat-sticker
+        {
+            position: absolute;
+            bottom: 14px;
+            right: clamp(32px, 4.2vw, 64px);
+            width: clamp(98px, 12.5vw, 160px);
+            height: auto;
+            z-index: 5;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 14px rgba(48, 36, 56, 0.15));
+        }
+
+        /* ==========================================================================
+           SECTION 2: "Play the song" MUSIC PLAYER SECTION
+           ========================================================================== */
+        .music-section
+        {
+            position: relative;
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 72px 48px 96px 48px;
+            z-index: 2;
+        }
+
+        .music-grid
+        {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            align-items: center;
+            gap: clamp(32px, 6vw, 68px);
+        }
+
+        /* Left Column: Peeking Black Vinyl + 2 Tilted Portrait Polaroids + Knitted-Hat Kittens */
+        .vinyl-collage-stage
+        {
+            position: relative;
+            min-height: 370px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vinyl-record-img
+        {
+            position: absolute;
+            width: clamp(195px, 24vw, 258px);
+            height: auto;
+            top: 50%;
+            left: 50%;
+            transform: translate(-16%, -56%);
+            z-index: 1;
+            filter: drop-shadow(0 14px 24px rgba(24, 18, 32, 0.25));
+            transition: transform 0.5s ease;
+        }
+
+        .vinyl-record-img.is-spinning
+        {
+            animation: spinVinyl 7s linear infinite;
+        }
+
+        @keyframes spinVinyl
+        {
+            from
+            {
+                transform: translate(-16%, -56%) rotate(0deg);
+            }
+            to
+            {
+                transform: translate(-16%, -56%) rotate(360deg);
+            }
+        }
+
+        .music-polaroid-back,
+        .music-polaroid-front
+        {
+            position: relative;
+            background: #fefcf7;
+            padding: 8px 8px 28px 8px;
+            border-radius: 2px;
+            box-shadow: var(--shadow-polaroid);
+            border: 1px solid rgba(212, 202, 192, 0.62);
+            width: clamp(144px, 18vw, 192px);
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .music-polaroid-back
+        {
+            z-index: 2;
+            transform: translate(-26px, -16px) rotate(-8deg);
+        }
+
+        .music-polaroid-front
+        {
+            z-index: 3;
+            margin-left: -74px;
+            transform: translate(12px, 24px) rotate(6deg);
+        }
+
+        .music-polaroid-back:hover
+        {
+            transform: translate(-26px, -22px) rotate(-5deg) scale(1.03);
+            z-index: 5;
+        }
+
+        .music-polaroid-front:hover
+        {
+            transform: translate(12px, 18px) rotate(3deg) scale(1.03);
+            z-index: 5;
+        }
+
+        .music-polaroid-img
+        {
+            width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            display: block;
+            background: #eae4dc;
+        }
+
+        .music-kittens-sticker
+        {
+            position: absolute;
+            bottom: -16px;
+            left: 50%;
+            transform: translateX(-56%);
+            width: clamp(134px, 16.5vw, 184px);
+            height: auto;
+            z-index: 6;
+            pointer-events: none;
+            filter: drop-shadow(0 8px 14px rgba(48, 36, 56, 0.16));
+        }
+
+        /* Right Column: Cursive "Play the song" Heading + Clean Embedded YouTube Card */
+        .music-player-col
+        {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 16px;
+            position: relative;
+        }
+
+        .play-song-header
+        {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding-right: 6px;
+        }
+
+        .play-song-title
+        {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.35rem, 4.6vw, 3.45rem);
+            font-weight: 700;
+            color: var(--ink-dark);
+            line-height: 1.05;
+        }
+
+        .play-ribbon-accent
+        {
+            width: clamp(58px, 7vw, 84px);
+            height: auto;
+            transform: rotate(-18deg);
+            pointer-events: none;
+            margin-right: -4px;
+        }
+
+        .play-heart-accent
+        {
+            width: clamp(34px, 4.2vw, 46px);
+            height: auto;
+            transform: rotate(10deg);
+            pointer-events: none;
+        }
+
+        /* Sleek Embedded YouTube Video Player Card */
+        .yt-player-card
+        {
+            width: 100%;
+            max-width: 478px;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            background: #141218;
+            box-shadow:
+                0 20px 44px rgba(42, 30, 56, 0.24),
+                0 4px 12px rgba(42, 30, 56, 0.12);
+            border: 3px solid rgba(255, 255, 255, 0.92);
+        }
+
+        .yt-poster-cover
+        {
+            position: absolute;
+            inset: 0;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: #18141c;
+        }
+
+        .yt-poster-bg
+        {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6) contrast(1.08);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .yt-poster-cover:hover .yt-poster-bg
+        {
+            transform: scale(1.035);
+        }
+
+        .yt-top-bar
+        {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: var(--white-pure);
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+        }
+
+        .yt-title-text
+        {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .yt-fallback-audio-btn
+        {
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(20, 16, 26, 0.55);
+            backdrop-filter: blur(4px);
+            color: var(--white-pure);
+            width: 30px;
+            height: 30px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .yt-fallback-audio-btn:hover
+        {
+            background: rgba(153, 138, 196, 0.85);
+            transform: scale(1.06);
+        }
+
+        .yt-center-play
+        {
+            position: relative;
+            z-index: 2;
+            align-self: center;
+        }
+
+        .yt-red-btn
+        {
+            width: 68px;
+            height: 48px;
+            border-radius: 13px;
+            border: none;
+            background: #ff0000;
+            color: var(--white-pure);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+            transition: transform 0.22s ease, background-color 0.2s ease;
+        }
+
+        .yt-red-btn:hover
+        {
+            transform: scale(1.08);
+            background: #e20000;
+        }
+
+        .yt-poster-bottom
+        {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .yt-poster-overlay-text
+        {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .yt-song-badge-main
+        {
+            font-family: 'Anton', Impact, sans-serif;
+            font-size: clamp(1rem, 2.2vw, 1.35rem);
+            letter-spacing: 0.05em;
+            color: #fff6e8;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+            line-height: 1.05;
+        }
+
+        .yt-views-pill
+        {
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(4px);
+            color: #ffffff;
+            padding: 4px 9px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .yt-scrub-bar
+        {
+            width: 100%;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.28);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+
+        .yt-scrub-fill
+        {
+            width: 28%;
+            height: 100%;
+            background: #ff2b2b;
+        }
+
+        .yt-iframe-wrap
+        {
+            position: absolute;
+            inset: 0;
+            display: none;
+            background: #000000;
+        }
+
+        .yt-iframe-wrap.is-active
+        {
+            display: block;
+        }
+
+        .yt-iframe
+        {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ==========================================================================
+           SECTION 3: "2026 WRAP UP" ALTERNATING 12-MONTH TIMELINE
+           ========================================================================== */
+        .timeline-section
+        {
+            position: relative;
+            width: 100%;
+            max-width: 940px;
+            margin: 0 auto;
+            padding: 64px 48px 124px 48px;
+            z-index: 2;
+        }
+
+        .section-heading-wrap
+        {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 84px;
+        }
+
+        .section-heading-inner
+        {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Thin Handwritten Uppercase Heading ("2026 WRAP UP") */
+        .wrap-up-title
+        {
+            font-family: 'Amatic SC', 'Caveat', cursive;
+            font-size: clamp(3.3rem, 7.6vw, 5.5rem);
+            font-weight: 700;
+            color: var(--ink-dark);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1;
+        }
+
+        .heading-pin-sticker
+        {
+            width: clamp(50px, 6.2vw, 72px);
+            height: auto;
+            transform: rotate(12deg) translateY(-10px);
+            filter: drop-shadow(0 4px 8px rgba(48, 36, 56, 0.14));
+            pointer-events: none;
+        }
+
+        /* Subtle Vertical Dashed Scrapbook Thread Connecting the 12 Months */
+        .months-stack
+        {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 88px;
+        }
+
+        .months-stack::before
+        {
+            content: '';
+            position: absolute;
+            top: 24px;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 2px dashed rgba(153, 138, 196, 0.28);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .month-row
+        {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: clamp(36px, 7vw, 88px);
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            scroll-margin-top: 90px;
+        }
+
+        /* Center Timeline Bead */
+        .month-row::after
+        {
+            content: '';
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 11px;
+            height: 11px;
+            border-radius: 9999px;
+            background: var(--paper-bg);
+            border: 2.5px solid var(--lavender-soft);
+            box-shadow: 0 0 0 4px var(--paper-bg);
+            pointer-events: none;
+        }
+
+        .month-row.is-visible
+        {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .month-row.is-highlighted
+        {
+            outline: 2px dashed var(--lavender);
+            outline-offset: 14px;
+            border-radius: 12px;
+        }
+
+        .month-row.is-even .month-photo-col
+        {
+            order: 2;
+            align-items: flex-end;
+        }
+
+        .month-row.is-even .month-text-col
+        {
+            order: 1;
+            text-align: right;
+            justify-self: end;
+        }
+
+        .month-photo-col
+        {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        /* Cursive / Script Month Heading */
+        .month-label
+        {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.15rem, 3.8vw, 2.85rem);
+            font-weight: 700;
+            color: var(--lavender-deep);
+            margin-bottom: 12px;
+            line-height: 1.05;
+        }
+
+        .month-photo-card
+        {
+            position: relative;
+            width: 100%;
+            max-width: 378px;
+            background: #fefcf7;
+            padding: 8px 8px 18px 8px;
+            border-radius: 3px;
+            box-shadow: var(--shadow-photo);
+            border: 1px solid rgba(214, 204, 194, 0.6);
+            cursor: pointer;
+            transform: rotate(-1deg);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+
+        .month-row.is-even .month-photo-card
+        {
+            transform: rotate(1deg);
+        }
+
+        .month-photo-card:hover
+        {
+            transform: translateY(-4px) rotate(0deg) scale(1.02);
+            box-shadow: 0 20px 38px rgba(52, 38, 62, 0.18);
+        }
+
+        .month-photo-img
+        {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+            background: #ede7dd;
+        }
+
+        .month-tape-strip
+        {
+            position: absolute;
+            top: -11px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 64px;
+            height: 20px;
+            background: rgba(240, 208, 124, 0.66);
+            z-index: 4;
+            pointer-events: none;
+            clip-path: polygon(0% 10%, 5% 0%, 95% 4%, 100% 15%, 97% 88%, 94% 100%, 4% 96%, 0% 84%);
+        }
+
+        .month-text-col
+        {
+            max-width: 370px;
+            padding: 8px 4px;
+        }
+
+        .month-note
+        {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(1.52rem, 2.4vw, 1.92rem);
+            font-weight: 500;
+            line-height: 1.44;
+            color: var(--ink-dark);
+        }
+
+        /* Realistic Watercolor / Photo-Cutout Stickers on Select Months */
+        .month-sticker-deco
+        {
+            position: absolute;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 10px rgba(48, 36, 56, 0.16));
+            z-index: 5;
+        }
+
+        .month-sticker-gingham-bow
+        {
+            width: 78px;
+            top: -28px;
+            left: -26px;
+            transform: rotate(-16deg);
+        }
+
+        .month-sticker-nov-heart
+        {
+            width: 54px;
+            bottom: -24px;
+            left: -22px;
+            transform: rotate(-12deg);
+        }
+
+        .month-sticker-strawberry
+        {
+            width: 68px;
+            bottom: -22px;
+            right: -22px;
+            transform: rotate(10deg);
+        }
+
+        .month-sticker-heart-pin
+        {
+            width: 56px;
+            top: -22px;
+            right: -20px;
+            transform: rotate(12deg);
+        }
+
+        /* ==========================================================================
+           SECTION 4: CLOSING COLLAGE (Icy Light-Blue Watercolour + 5-Photo Cluster)
+           ========================================================================== */
+        .closing-section
+        {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 148px 36px 132px 36px;
+            overflow: hidden;
+            background-color: var(--icy-blue-mid);
+            background-image:
+                radial-gradient(circle at 16% 24%, rgba(182, 218, 246, 0.78) 0%, transparent 48%),
+                radial-gradient(circle at 84% 76%, rgba(174, 212, 244, 0.72) 0%, transparent 52%),
+                radial-gradient(circle at 50% 48%, rgba(251, 247, 239, 0.88) 0%, transparent 56%),
+                linear-gradient(180deg, #e2effa 0%, #d5e8f8 52%, #edf5fc 100%);
+        }
+
+        /* Organic Dual-Layer Torn-Paper Divider */
+        .torn-paper-divider
+        {
+            position: absolute;
+            top: -2px;
+            left: 0;
+            right: 0;
+            width: 100%;
+            height: 56px;
+            z-index: 6;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 8px rgba(72, 92, 122, 0.14));
+        }
+
+        /* Closing Watercolor Corner Artwork (Zero Flat Clip-Art!) */
+        .closing-bunting-right
+        {
+            position: absolute;
+            top: 20px;
+            right: -8px;
+            width: clamp(200px, 28vw, 370px);
+            height: auto;
+            pointer-events: none;
+            z-index: 5;
+            transform: rotate(6deg);
+            filter: drop-shadow(0 5px 10px rgba(48, 64, 92, 0.12));
+        }
+
+        .closing-floral-bottom-left
+        {
+            position: absolute;
+            bottom: -10px;
+            left: -6px;
+            width: clamp(165px, 22vw, 280px);
+            height: auto;
+            pointer-events: none;
+            z-index: 4;
+            transform: rotate(-90deg);
+            filter: drop-shadow(0 4px 10px rgba(48, 64, 92, 0.1));
+        }
+
+        .closing-swirls-bottom-right
+        {
+            position: absolute;
+            bottom: 8px;
+            right: 10px;
+            width: clamp(130px, 17vw, 215px);
+            height: auto;
+            pointer-events: none;
+            z-index: 4;
+            transform: rotate(180deg);
+            opacity: 0.88;
+        }
+
+        /* 5-Photo Loose Heart / Arc Cluster Framing Centered Script Quote */
+        .heart-cluster-stage
+        {
+            position: relative;
+            width: min(860px, 94vw);
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-rows: auto auto auto;
+            align-items: center;
+            justify-items: center;
+            gap: 24px 18px;
+            z-index: 6;
+        }
+
+        .cluster-photo-card
+        {
+            position: relative;
+            background: #fefcf7;
+            padding: 8px 8px 26px 8px;
+            border-radius: 3px;
+            box-shadow: var(--shadow-polaroid);
+            border: 1px solid rgba(206, 216, 228, 0.8);
+            width: clamp(154px, 21.5vw, 228px);
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+
+        .cluster-photo-card:hover
+        {
+            transform: scale(1.06) rotate(0deg) !important;
+            z-index: 12;
+            box-shadow: 0 22px 42px rgba(36, 48, 72, 0.24);
+        }
+
+        .cluster-photo-img
+        {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            border-radius: 2px;
+        }
+
+        .cluster-slot-0
+        {
+            grid-column: 1;
+            grid-row: 1;
+            transform: translateY(24px) rotate(-7deg);
+        }
+
+        .cluster-slot-1
+        {
+            grid-column: 2;
+            grid-row: 1;
+            transform: translateY(-10px) rotate(1.5deg);
+        }
+
+        .cluster-slot-2
+        {
+            grid-column: 3;
+            grid-row: 1;
+            transform: translateY(24px) rotate(7deg);
+        }
+
+        .closing-quote-center
+        {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            max-width: 550px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.95rem, 3.9vw, 3.05rem);
+            font-weight: 700;
+            line-height: 1.28;
+            color: #364566;
+            padding: 16px 14px;
+            text-shadow: 0 2px 14px rgba(255, 255, 255, 0.9);
+        }
+
+        .cluster-bottom-pair
+        {
+            grid-column: 1 / -1;
+            grid-row: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(32px, 10vw, 142px);
+            width: 100%;
+        }
+
+        .cluster-slot-3
+        {
+            transform: rotate(-5.5deg);
+        }
+
+        .cluster-slot-4
+        {
+            transform: rotate(5.5deg);
+        }
+
+        /* ==========================================================================
+           Photo Lightbox Modal
+           ========================================================================== */
+        .lightbox-overlay
+        {
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 22, 36, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 80;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .lightbox-overlay.is-open
+        {
+            display: flex;
+        }
+
+        .lightbox-card
+        {
+            background: #fdfbf7;
+            padding: 16px 16px 24px 16px;
+            border-radius: 6px;
+            max-width: min(560px, 92vw);
+            width: 100%;
+            box-shadow: 0 26px 64px rgba(0, 0, 0, 0.36);
+            position: relative;
+            text-align: center;
+        }
+
+        .lightbox-img
+        {
+            width: 100%;
+            max-height: 66vh;
+            object-fit: contain;
+            border-radius: 3px;
+            background: #f0ebe2;
+            display: block;
+        }
+
+        .lightbox-caption
+        {
+            margin-top: 14px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--lavender-deep);
+        }
+
+        .lightbox-subnote
+        {
+            margin-top: 6px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            color: var(--ink-dark);
+            line-height: 1.35;
+        }
+
+        .lightbox-close-btn
+        {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9999px;
+            border: none;
+            background: var(--white-pure);
+            color: var(--ink-dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+        }
+
+        /* ==========================================================================
+           Slide-Over Personalization Drawer (Opens from Right)
+           ========================================================================== */
+        .drawer-backdrop
+        {
+            position: fixed;
+            inset: 0;
+            background: rgba(34, 28, 42, 0.38);
+            z-index: 60;
+            display: none;
+        }
+
+        .drawer-backdrop.is-open
+        {
+            display: block;
+        }
+
+        .editor-drawer
+        {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: min(410px, 92vw);
+            background: #fdfaf3;
+            border-left: 1px solid rgba(145, 128, 188, 0.25);
+            box-shadow: -12px 0 36px rgba(34, 28, 42, 0.16);
+            z-index: 70;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        }
+
+        .editor-drawer.is-open
+        {
+            transform: translateX(0);
+        }
+
+        .drawer-header
+        {
+            padding: 18px 20px;
+            border-bottom: 1px solid rgba(145, 128, 188, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--white-pure);
+        }
+
+        .drawer-title
+        {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.65rem;
+            color: var(--lavender-deep);
+            font-weight: 700;
+        }
+
+        .drawer-close
+        {
+            border: none;
+            background: transparent;
+            font-size: 1.4rem;
+            color: var(--ink-muted);
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+
+        .drawer-body
+        {
+            padding: 18px 20px 32px;
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .editor-group
+        {
+            background: var(--white-pure);
+            border: 1px solid rgba(145, 128, 188, 0.2);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .editor-group-title
+        {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--lavender-deep);
+        }
+
+        .field-label
+        {
+            font-size: 0.82rem;
+            color: var(--ink-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field-input,
+        .field-textarea,
+        .field-select
+        {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid rgba(145, 128, 188, 0.3);
+            border-radius: 6px;
+            font-size: 0.88rem;
+            color: var(--ink-dark);
+            background: #fcfaf6;
+            font-family: inherit;
+        }
+
+        .field-textarea
+        {
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        .upload-row
+        {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-soft
+        {
+            padding: 7px 13px;
+            border-radius: 7px;
+            border: 1px solid rgba(145, 128, 188, 0.35);
+            background: rgba(145, 128, 188, 0.1);
+            color: var(--lavender-deep);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-soft:hover
+        {
+            background: rgba(145, 128, 188, 0.2);
+        }
+
+        .btn-danger-soft
+        {
+            padding: 8px 14px;
+            border-radius: 7px;
+            border: 1px solid rgba(220, 90, 120, 0.35);
+            background: rgba(243, 178, 196, 0.18);
+            color: #9e3955;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toast-banner
+        {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--ink-dark);
+            color: var(--white-pure);
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 0.85rem;
+            padding: 9px 18px;
+            border-radius: 9999px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 95;
+        }
+
+        .toast-banner.is-visible
+        {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ==========================================================================
+           Responsive Adjustments (Tablet & Mobile)
+           ========================================================================== */
+        @media (max-width: 780px)
+        {
+            .edge-trim-left,
+            .edge-trim-right
+            {
+                width: 14px;
+                background-size: 14px 24px;
+            }
+
+            .corner-tools
+            {
+                right: 20px;
+            }
+
+            .hero-section
+            {
+                padding: 76px 24px 86px 24px;
+            }
+
+            .music-section
+            {
+                padding: 48px 26px 68px 26px;
+            }
+
+            .music-grid
+            {
+                grid-template-columns: 1fr;
+                gap: 44px;
+            }
+
+            .music-player-col
+            {
+                align-items: center;
+            }
+
+            .timeline-section
+            {
+                padding: 48px 26px 88px 26px;
+            }
+
+            .months-stack
+            {
+                gap: 56px;
+            }
+
+            .months-stack::before,
+            .month-row::after
+            {
+                display: none;
+            }
+
+            .month-row
+            {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .month-row.is-even .month-photo-col,
+            .month-row.is-even .month-text-col
+            {
+                order: unset;
+                align-items: flex-start;
+                text-align: left;
+                justify-self: start;
+            }
+
+            .month-photo-card
+            {
+                max-width: 100%;
+            }
+
+            .heart-cluster-stage
+            {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+                min-height: auto;
+            }
+
+            .cluster-slot-0,
+            .cluster-slot-1,
+            .cluster-slot-2
+            {
+                grid-column: auto;
+                grid-row: auto;
+                transform: rotate(-3deg);
+            }
+
+            .cluster-slot-1
+            {
+                grid-column: 1 / -1;
+                transform: rotate(2deg);
+            }
+
+            .cluster-bottom-pair
+            {
+                gap: 18px;
+            }
+
+            .cluster-photo-card
+            {
+                width: min(158px, 42vw);
+            }
+        }
